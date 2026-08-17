@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form - Babcock University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .university-name {
+            position: absolute;
+            top: 100px; 
+            left: 110px; 
+            color: #ffffff;
+            font-size: 39px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3); 
+        }
+        .top-banner {
+            position: relative; 
+            width: 100%;
+            height: 90vh;
+            background-image: url('babcock-bg.png');
+            background-size: cover; 
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+        .form-wrapper {
+            padding: 0 20px 60px 20px;
+            flex-grow: 1; 
+        }
+        .form-container {
+            max-width: 650px;
+            margin: -20vh auto 0;
+            position: relative;
+            z-index: 10;
+            background-color: #ffffff; 
+            padding: 30px;
+            border-top: 8px solid #003366;
+            border-bottom: 8px solid #003366;
+            box-shadow: 0 8px 50px rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+        h1{
+            color: #003366;
+            text-align: center;
+            margin-bottom: 3px;
+            font-size: 28px;
+        }
+        .sub-header {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #003366;
+            font-size: 14px;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .radio-group, .checkbox-group {
+            margin-top: 8px;
+        }
+        .radio-group label, .checkbox-group label {
+            display: inline-block;
+            font-weight: normal;
+            margin-right: 15px;
+            margin-top: 0;
+            color: #333;
+        }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .subject-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f9fbfd;
+            padding: 8px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .subject-item:hover {
+            border-color: #003366;
+        }
+        .check-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .check-wrap label {
+            margin-top: 0;
+            font-weight: normal;
+        }
+        select.grade-select {
+            width: 80px;
+            padding: 5px;
+            margin-top: 0;
+            font-size: 13px;
+        }
+        .btn-group {
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit { background-color: #003366; color: #ffffff; }
+        .btn-submit:hover { background-color: #001f40; }
+        .btn-reset { background-color: #b38843; color: #ffffff; }
+        .btn-reset:hover { background-color: #e6c200; }
+        .btn-cancel { background-color: #e0e0e0; color: #333; }
+        .btn-cancel:hover { background-color: #cccccc; }
+        .site-footer {
+          background-color: #b38843; 
+            color: #ffffff;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto; /* This pushes it to the absolute bottom */
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .footer-links {
+            font-size: 16px;
+            word-spacing: 5px;
+        }
+        .footer-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+        .footer-copyright {
+            font-size: 15px;
+        }
+        .footer-right {
+            display: flex;
+            gap: 12px;
+        }
+        .social-icon {
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 2px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        @media (max-width: 768px) {
+            .site-footer {
+               background-color: #b38843; 
+            color: #ffffff;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto; /* This pushes it to the absolute bottom */
+            width: 100%;
+            box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="top-banner">
+    <div class="university-name">BABCOCK UNIVERSITY</div>
+</div>
+<div class="form-wrapper">
+    <div class="form-container">
+        <h1>Application form</h1>
+        <div class="sub-header">Babcock University Admission Portal</div>
+
+        <form action="#" method="POST" enctype="multipart/form-data">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Choose a username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a password" required>
+
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" required>
+
+            <label for="middle_name">Middle Name</label>
+            <input type="text" id="middle_name" name="middle_name">
+
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="15" required>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label>Gender</label>
+            <div class="radio-group">
+                <input type="radio" id="male" name="gender" value="Male" required>
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="Female">
+                <label for="female">Female</label>
+            </div>
+
+            <label for="jamb_reg">JAMB Registration Number</label>
+            <input type="text" id="jamb_reg" name="jamb_reg" placeholder="e.g. 12345678AB" required>
+
+            <label for="department">Select Department</label>
+            <select id="department" name="department" required>
+                <option value="" disabled selected>-- Select a Department --</option>
+                <option value="Accounting">Accounting</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Economics">Economics</option>
+                <option value="International Law and Diplomacy">International Law and Diplomacy</option>
+                <option value="Law">Law</option>
+                <option value="Mass Communication">Mass Communication</option>
+                <option value="Medicine and Surgery">Medicine and Surgery</option>
+                <option value="Nursing Science">Nursing Science</option>
+                <option value="Software Engineering">Software Engineering</option>
+            </select>
+
+           <label>Select O'Level Subjects & Grades</label>
+        <div class="checkbox-grid">
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="maths" name="subjects" value="Mathematics">
+                    <label for="maths">Mathematics</label>
+                </div>
+                <select name="grade_maths" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="english" name="subjects" value="English">
+                    <label for="english">English</label>
+                </div>
+                <select name="grade_english" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="civic" name="subjects" value="Civic Education">
+                    <label for="civic">Civic Education</label>
+                </div>
+                <select name="grade_civic" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="physics" name="subjects" value="Physics">
+                    <label for="physics">Physics</label>
+                </div>
+                <select name="grade_physics" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="chemistry" name="subjects" value="Chemistry">
+                    <label for="chemistry">Chemistry</label>
+                </div>
+                <select name="grade_chemistry" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="biology" name="subjects" value="Biology">
+                    <label for="biology">Biology</label>
+                </div>
+                <select name="grade_biology" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="agric" name="subjects" value="Agricultural Science">
+                    <label for="agric">Agric. Science</label>
+                </div>
+                <select name="grade_agric" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="further_maths" name="subjects" value="Further Mathematics">
+                    <label for="further_maths">Further Maths</label>
+                </div>
+                <select name="grade_further_maths" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="economics" name="subjects" value="Economics">
+                    <label for="economics">Economics</label>
+                </div>
+                <select name="grade_economics" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="government" name="subjects" value="Government">
+                    <label for="government">Government</label>
+                </div>
+                <select name="grade_government" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="accounting" name="subjects" value="Accounting">
+                    <label for="accounting">Accounting</label>
+                </div>
+                <select name="grade_accounting" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="commerce" name="subjects" value="Commerce">
+                    <label for="commerce">Commerce</label>
+                </div>
+                <select name="grade_commerce" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="literature" name="subjects" value="Literature">
+                    <label for="literature">Literature</label>
+                </div>
+                <select name="grade_literature" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="geography" name="subjects" value="Geography">
+                    <label for="geography">Geography</label>
+                </div>
+                <select name="grade_geography" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="crs" name="subjects" value="CRS">
+                    <label for="crs">CRS</label>
+                </div>
+                <select name="grade_crs" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+            <div class="subject-item">
+                <div class="check-wrap">
+                    <input type="checkbox" id="data_processing" name="subjects" value="Data Processing">
+                    <label for="data_processing">Data Processing</label>
+                </div>
+                <select name="grade_data_processing" class="grade-select">
+                    <option value="" disabled selected>Grade</option>
+                    <option value="A1">A1</option><option value="B2">B2</option><option value="B3">B3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="D7">D7</option><option value="E8">E8</option><option value="F9">F9</option>
+                </select>
+            </div>
+        </div>
+        <label for="olevel_result">Upload O'Level Result</label>
+            <input type="file" id="olevel_result" name="olevel_result" accept=".pdf, .jpg, .png" required>
+            <div class="btn-group">
+                <button type="submit" class="btn-submit">Submit</button>
+                <button type="reset" class="btn-reset">Reset</button>
+                <button type="button" class="btn-cancel" onclick="window.location.href='index.html'">Cancel</button>
+            </div>
+            </form>
+            </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-left">
+        <div class="footer-links">
+            <a href="#">Home</a> / 
+            <a href="#">Academics</a> / 
+            <a href="#">Research</a> / 
+            <a href="#">Registry</a> /
+        </div>
+        <div class="footer-copyright">
+            Copyrights @ 2026 Babcock University. All rights reserved
+        </div>
+    </div>
+    <div class="footer-right">
+        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+</footer>
+
+</body>
+</html>
